@@ -1,6 +1,6 @@
 ---
 title: "在 Mac OS 上面安裝 Laradock 筆記"
-description: "之前在虛擬機上面開發 Laravel ，但是虛擬機得去要完整模擬一台主機，所以整個映像檔非常大，也因為這樣很多人都開始轉用 Docker。"
+description: "之前在虛擬機器上面開發 Laravel ，但是虛擬機器得去要完整模擬一台主機，所以整個映像檔非常大，也因為這樣很多人都開始轉用 Docker。"
 pubDate: 2020-06-28
 heroImage: "https://i.imgur.com/docker-app-drag.png"
 category: "DevOps"
@@ -11,9 +11,9 @@ tags:
 ---
 
 
-之前在虛擬機上面開發 Laravel ，但是虛擬機得去要完整模擬一台主機，所以整個映像檔非常大，也因為這樣很多人都開始轉用 Docker。
+之前在虛擬機器上面開發 Laravel ，但是虛擬機器得去要完整模擬一台主機，所以整個映像檔非常大，也因為這樣很多人都開始轉用 Docker。
 
-在這篇文章中，我會紀錄如何使用 Docker 這項技術來建置 PHP/Laravel 的開發環境，未來要開發 Laravel 的時候，只要把 Laradock 運行起來就可以了。
+在這篇文章中，我會紀錄如何使用 Docker 這項技術來建置 PHP/Laravel 的開發環境，未來要開發 Laravel 的時候，只要把 Laradock 執行起來就可以了。
 
 <!--more-->
 
@@ -50,7 +50,7 @@ APPLICATION=~/Projects/
 
 # 啟動 Laradock
 
-因為我們運行一個最基本的 Laravel 專案，目前只需要 **nginx** 及 **mysql** 即可，所以我後面多了兩個參數，這樣就可以將最基本的 Laradock 提供的容器啟動囉！
+因為我們執行一個最基本的 Laravel 專案，目前只需要 **nginx** 及 **mysql** 即可，所以我後面多了兩個參數，這樣就可以將最基本的 Laradock 提供的容器啟動囉！
 
 ```shell
 docker-compose up -d nginx mysql

@@ -15,7 +15,7 @@ tags:
 
 <!--more-->
 
-在前面，我們如果把 `token` 用成 options 的方式去儲存的話。我們可以複習一下 [【第 10 天】如何修改 WordPress 的後台設置選項](https://ithelp.ithome.com.tw/articles/10235331) 裡面我們聊到，我們如何用 [get\_option()](https://developer.wordpress.org/reference/functions/get_option/) 函式來取得值。
+在前面，我們如果把 `token` 用成 options 的方式去儲存的話。我們可以複習一下 [【第 10 天】如何修改 WordPress 的後台設定選項](https://ithelp.ithome.com.tw/articles/10235331) 裡面我們聊到，我們如何用 [get\_option()](https://developer.wordpress.org/reference/functions/get_option/) 函式來取得值。
 
 所以說，我們要取得 token ，可以直接
 
@@ -24,7 +24,7 @@ get_option('token');
 
 ```
 
-為了讓 PHP 代碼可以更簡潔，我們試著改寫成 `__construct` ：
+為了讓 PHP 程式碼可以更簡潔，我們試著改寫成 `__construct` ：
 
 ```
 public function __construct()

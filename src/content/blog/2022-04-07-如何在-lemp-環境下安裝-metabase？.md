@@ -1,6 +1,6 @@
 ---
 title: "如何在 LEMP 環境下安裝 Metabase？"
-description: "Metabase 是一款 **免費開源** 的 BI (Business Intelligence) 工具，它可以幫助使用者將資料庫中的資料用視覺化的方式呈現。使用者只需要通過建立一個問題來分析數據，轉換成有意義的格式來洞悉資料。"
+description: "Metabase 是一款 **免費開源** 的 BI (Business Intelligence) 工具，它可以幫助使用者將資料庫中的資料用視覺化的方式呈現。使用者只需要透過建立一個問題來分析資料，轉換成有意義的格式來洞悉資料。"
 pubDate: 2022-04-07
 heroImage: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop"
 category: "工具介紹"
@@ -11,13 +11,13 @@ tags:
 ---
 
 
-Metabase 是一款 **免費開源** 的 BI (Business Intelligence) 工具，它可以幫助使用者將資料庫中的資料用視覺化的方式呈現。使用者只需要通過建立一個問題來分析數據，轉換成有意義的格式來洞悉資料。
+Metabase 是一款 **免費開源** 的 BI (Business Intelligence) 工具，它可以幫助使用者將資料庫中的資料用視覺化的方式呈現。使用者只需要透過建立一個問題來分析資料，轉換成有意義的格式來洞悉資料。
 
 <!--more-->
 
-Metabase 支持連接到不同類型的數據源，包括 MySQL、PostgreSQL、MongoDB、Amazon Redshift、Google BigQuery 等雲數據庫服務，甚至你要連接到 Google Analytics 也可以。至於要怎麼連結，我後續的教學會撰寫。
+Metabase 支援連接到不同類型的資料源，包括 MySQL、PostgreSQL、MongoDB、Amazon Redshift、Google BigQuery 等雲資料庫服務，甚至你要連接到 Google Analytics 也可以。至於要怎麼連結，我後續的教學會撰寫。
 
-在這篇文章中，我會一步一步帶大家在 Ubuntu 20.04 上安裝 Metabase，並使用 Nginx 進行 Web 訪問。
+在這篇文章中，我會一步一步帶大家在 Ubuntu 20.04 上安裝 Metabase，並使用 Nginx 進行 Web 存取。
 
 ## 必須環境
 
@@ -33,7 +33,7 @@ Metabase 支持連接到不同類型的數據源，包括 MySQL、PostgreSQL、M
 $sudo apt update
 ```
 
-要運行 Metabase 編譯出來的 jar 文件，我們必須需要在服務器上安裝 Java。 目前，Metabase 需要 Java 8 或更高版本，並且可以在 OpenJDK 或 Oracle JRE 上運行。
+要執行 Metabase 編譯出來的 jar 文件，我們必須需要在伺服器上安裝 Java。 目前，Metabase 需要 Java 8 或更高版本，並且可以在 OpenJDK 或 Oracle JRE 上執行。
 
 所以我們要來先安裝 Java
 
@@ -70,7 +70,7 @@ $cd /home/metabase
 $wget https://downloads.metabase.com/v0.42.3/metabase.jar
 ```
 
-出於安全原因，我們希望 Metabase 不要用 root 身份去運行。 我們來創建一個用戶叫做 metabase，並且授權給他使用。
+出於安全原因，我們希望 Metabase 不要用 root 身份去執行。 我們來建立一個使用者叫做 metabase，並且授權給他使用。
 
 ```bash
 $sudo groupadd -r metabase
@@ -82,7 +82,7 @@ $sudo touch /etc/default/metabase
 $sudo chmod 640 /etc/default/metabase
 ```
 
-接著，我們需要在 systemd 中創建服務，以便之後可以控制 metabase 服務的啟動、停止。
+接著，我們需要在 systemd 中建立服務，以便之後可以控制 metabase 服務的啟動、停止。
 
 ```bash
 $sudo vi /etc/systemd/system/metabase.service
@@ -113,7 +113,7 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
-接下來，我們需要創建一個 Syslog 設定，來確保 systemd 可以正確處理紀錄。
+接下來，我們需要建立一個 Syslog 設定，來確保 systemd 可以正確處理紀錄。
 
 ```bash
 $sudo vi /etc/rsyslog.d/metabase.conf
@@ -150,30 +150,30 @@ MB_DB_PASS=Strong_Password
 MB_DB_HOST=localhost
 ```
 
-現在，我們可以使用以下命令來打開 Metabase 服務
+現在，我們可以使用以下指令來打開 Metabase 服務
 
 ```bash
 $sudo systemctl daemon-reload
 $sudo systemctl start metabase
 ```
 
-要確認服務是否有正常運作，可以運行以下命令進行驗證
+要確認服務是否有正常運作，可以執行以下指令進行驗證
 
 ```bash
 $sudo systemctl status metabase
 ```
 
-確認一切正常後，我們可以設定讓他在服務器啟動時啟用啟動。
+確認一切正常後，我們可以設定讓他在伺服器啟動時啟用啟動。
 
 ```bash
 $sudo systemctl enable metabase
 ```
 
-Metabase 服務已經在標準端口 3000 上運行，接著我們將來設定 Nginx 來做反向代理。
+Metabase 服務已經在標準連接埠 3000 上執行，接著我們將來設定 Nginx 來做反向代理。
 
 ## 步驟三、設定 Nginx
 
-使用以下指令創建一個新的 Nginx 設定文件
+使用以下指令建立一個新的 Nginx 設定文件
 
 ```bash
 $sudo vi /etc/nginx/sites-available/metabase
@@ -192,13 +192,13 @@ server {
 }
 ```
 
-接著，我們要將此配置連結到已啟用的 Nginx 設定。
+接著，我們要將此設定連結到已啟用的 Nginx 設定。
 
 ```bash
 $sudo ln -s /etc/nginx/sites-available/metabase /etc/nginx/sites-enabled/metabase
 ```
 
-接下來，我們可以使用以下指令來測試 Nginx 設置是否無誤
+接下來，我們可以使用以下指令來測試 Nginx 設定是否無誤
 
 ```bash
 $sudo nginx -t

@@ -44,7 +44,7 @@ brew install go
 
 ![Imgur](https://i.imgur.com/aR2bG4K.png)
 
-在 \`\`\`src \`\`\`目錄下，創建 go 文件。
+在 \`\`\`src \`\`\`目錄下，建立 go 文件。
 
 ```
 ```go

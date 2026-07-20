@@ -1,6 +1,6 @@
 ---
 title: "Laravel Queue Driver 改用 Database"
-description: "Laravel 的隊列 (Queue) 提供了可以跨各種不同隊列驅動的統一 API，例如 File、Database 、Amazon SQS 或是 Redis 。"
+description: "Laravel 的佇列 (Queue) 提供了可以跨各種不同佇列驅動的統一 API，例如 File、Database 、Amazon SQS 或是 Redis 。"
 pubDate: 2021-10-13
 heroImage: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop"
 category: "Laravel"
@@ -12,9 +12,9 @@ tags:
 ---
 
 
-Laravel 的隊列 (Queue) 提供了可以跨各種不同隊列驅動的統一 API，例如 File、Database 、Amazon SQS 或是 Redis 。
+Laravel 的佇列 (Queue) 提供了可以跨各種不同佇列驅動的統一 API，例如 File、Database 、Amazon SQS 或是 Redis 。
 
-我們可以通過 queue，去執行一些耗時的 Job，延遲這些耗時的 job ，可以有效的去提升網頁請求速度，提升瀏覽體驗。
+我們可以透過 queue，去執行一些耗時的 Job，延遲這些耗時的 job ，可以有效的去提升網頁請求速度，提升瀏覽體驗。
 
 <!--more-->
 

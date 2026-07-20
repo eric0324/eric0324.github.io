@@ -1,6 +1,6 @@
 ---
 title: "查詢 cron / crontab 的 log"
-description: "在寫 Laravel 的時候，我的排程不知道為什麼沒有順利執行（至於為什麼？這又是另一個故事了），所以我想檢查看看我的 crontab 是不是有順利的在運行？"
+description: "在寫 Laravel 的時候，我的排程不知道為什麼沒有順利執行（至於為什麼？這又是另一個故事了），所以我想檢查看看我的 crontab 是不是有順利的在執行？"
 pubDate: 2021-08-11
 heroImage: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop"
 category: "DevOps"
@@ -11,7 +11,7 @@ tags:
 ---
 
 
-在寫 Laravel 的時候，我的排程不知道為什麼沒有順利執行（至於為什麼？這又是另一個故事了），所以我想檢查看看我的 crontab 是不是有順利的在運行？
+在寫 Laravel 的時候，我的排程不知道為什麼沒有順利執行（至於為什麼？這又是另一個故事了），所以我想檢查看看我的 crontab 是不是有順利的在執行？
 
 <!--more-->
 

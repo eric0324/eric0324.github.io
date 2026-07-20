@@ -21,14 +21,14 @@ tags:
 
 我們需要在 PHP 中做兩個工作：
 
-1. 把 jQuery 放到前端，並且轉換 PHP 變數成全局 JavaScript 變數再放入頁面。
+1. 把 jQuery 放到前端，並且轉換 PHP 變數成全域 JavaScript 變數再放入頁面。
 2. 編寫處理 Ajax 請求的函式。
 
 ## 跟前端打交道
 
 ### 插入 JavaScript 腳本
 
-我們需要以 `<meta>` 鏈接的形式顯示在頁面的 `<head>` 部分。
+我們需要以 `<meta>` 連結的形式顯示在頁面的 `<head>` 部分。
 
 ### 插入
 
@@ -72,19 +72,19 @@ function my_enqueue( $hook ) {
 
 #### 驗證請求
 
-順帶一提，為了可以驗證 jQuery Ajax 發送的請求是不是合法的，我們需要創建一個 nonce 隨機數。如此以來就只有我們的 PHP 和 jQuery 可以使用這個隨機數。收到請求後，我們可以驗證這個隨機數和我們創建的值是否一樣，確保請求是安全的！下面示範如何創建了一個隨機數：
+順帶一提，為了可以驗證 jQuery Ajax 發送的請求是不是合法的，我們需要建立一個 nonce 隨機數。如此以來就只有我們的 PHP 和 jQuery 可以使用這個隨機數。收到請求後，我們可以驗證這個隨機數和我們建立的值是否一樣，確保請求是安全的！下面示範如何建立了一個隨機數：
 
 ```
 $title_nonce = wp_create_nonce( 'title_example' );
 ```
 
-參數 `title_example` 可以是任何字符串
+參數 `title_example` 可以是任何字串
 
 #### 轉換 PHP 變數成為 JavaScript 全域變數
 
-我們回想一下前面 jQuery 的部分，由 PHP 創建的供 jQuery 使用的資料被傳入名稱為 my\_ajax\_obj 的全局物件中。
+我們回想一下前面 jQuery 的部分，由 PHP 建立的供 jQuery 使用的資料被傳入名稱為 my\_ajax\_obj 的全域物件中。
 
-在我們的例子中，這個數據是一個隨機數和 admin-ajax.php 的完整 URL。分配物件屬性和創建全局 JavaScript 物件的過程，我們會使用 wp\_localize\_script() 來處理：
+在我們的例子中，這個資料是一個隨機數和 admin-ajax.php 的完整 URL。分配物件屬性和建立全域 JavaScript 物件的過程，我們會使用 wp\_localize\_script() 來處理：
 
 ```
 wp_localize_script( 'ajax-script', 'my_ajax_obj', array(
@@ -93,7 +93,7 @@ wp_localize_script( 'ajax-script', 'my_ajax_obj', array(
 ) );
 ```
 
-最後透過一個 hook 完成所有處理，代碼如下：
+最後透過一個 hook 完成所有處理，程式碼如下：
 
 ```
 add_action( 'admin_enqueue_scripts', 'my_enqueue' );
@@ -113,11 +113,11 @@ function my_enqueue( $hook ) {
 
 ## 跟後端打交道
 
-後端 PHP 代碼的另一個主要組成部分，是處理 Ajax 提交資料的程序。這個處理函式接收 POST 資料，執行某些操作，然後將處理的結果返回給瀏覽器。
+後端 PHP 程式碼的另一個主要組成部分，是處理 Ajax 提交資料的程序。這個處理函式接收 POST 資料，執行某些操作，然後將處理的結果回傳給瀏覽器。
 
-函式掛載到哪個 hook 上決定了 Ajax 請求處理函式是否會要求用戶登錄，使用哪個程序處理 Ajax 請求取決於 jQuery 的 action 參數傳遞了什麼值。
+函式掛載到哪個 hook 上決定了 Ajax 請求處理函式是否會要求使用者登入，使用哪個程序處理 Ajax 請求取決於 jQuery 的 action 參數傳遞了什麼值。
 
-因為我們的 Ajax 交互是在外掛的設置頁面使用的，所以必須要求用戶登錄才可以發送 Ajax 請求，範例如下。
+因為我們的 Ajax 互動是在外掛的設定頁面使用的，所以必須要求使用者登入才可以發送 Ajax 請求，範例如下。
 
 ```
 add_action( 'wp_ajax_my_tag_count', 'my_ajax_handler' );
@@ -127,7 +127,7 @@ function my_ajax_handler() {
 }
 ```
 
-我們的 Ajax 處理程序需要做的第一件事就是使用 check\_ajax\_referer() 函式去驗證 Ajax 請求發送的隨機數，就是我們上面創建的隨機數的值。
+我們的 Ajax 處理程序需要做的第一件事就是使用 check\_ajax\_referer() 函式去驗證 Ajax 請求發送的隨機數，就是我們上面建立的隨機數的值。
 
 ```
 check_ajax_referer( 'title_example' );
@@ -137,13 +137,13 @@ check_ajax_referer( 'title_example' );
 
 ### 資料
 
-下一步，我們就需要處理 jQuery 發送過來的 $\_POST\[‘title’\] 數據了，我們可以使用 update\_user\_meta() 函式保存為用戶的元數據。
+下一步，我們就需要處理 jQuery 發送過來的 $\_POST\[‘title’\] 資料了，我們可以使用 update\_user\_meta() 函式儲存為使用者的中繼資料。
 
 ```
 update_user_meta( get_current_user_id(), 'title_preference', $_POST['title']);
 ```
 
-然後，我們創建一個查詢，取得標籤為所選標題的文章數。
+然後，我們建立一個查詢，取得標籤為所選標題的文章數。
 
 ```
 $args = array(
@@ -152,7 +152,7 @@ $args = array(
 $the_query = new WP_Query( $args );
 ```
 
-太棒了，我們終於可以將回應發回給 jQuery 腳本了，我們有幾種方法傳輸數據，我們先來看一下這幾種格式。
+太棒了，我們終於可以將回應發回給 jQuery 腳本了，我們有幾種方法傳輸資料，我們先來看一下這幾種格式。
 
 #### XML
 
@@ -160,7 +160,7 @@ WordPress 提供了 WP\_Ajax\_Response。WP\_Ajax\_Response 會生成一個 XML 
 
 #### JSON
 
-這種格式輕量且易用，WordPress 提供了 wp\_send\_json 函式來幫我們把數據轉換成 JSON ，發送給客戶端，然後結束。
+這種格式輕量且易用，WordPress 提供了 wp\_send\_json 函式來幫我們把資料轉換成 JSON ，發送給客戶端，然後結束。
 
 ## 總結
 
@@ -198,7 +198,7 @@ function my_ajax_handler() {
 
 ### jQuery
 
-下面的程式碼位於外掛文件夾下的文件 `js/myjquery.js` 中。
+下面的程式碼位於外掛資料夾下的文件 `js/myjquery.js` 中。
 
 ```
 jQuery(document).ready(function($) {       //wrapper

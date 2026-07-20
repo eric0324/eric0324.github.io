@@ -57,4 +57,4 @@ class AppServiceProvider extends ServiceProvider
    @endforeach
 ```
 
-這樣，我們就完成了有關如何在 Laravel 中創建動態 navbar 的方法囉！
+這樣，我們就完成了有關如何在 Laravel 中建立動態 navbar 的方法囉！

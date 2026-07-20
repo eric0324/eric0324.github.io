@@ -23,7 +23,7 @@ tags:
 
 再來，大家會很好奇，為什麼開發自己的 WordPress 外掛？為什麼不直接去改網站的程式碼就好了呢？
 
-在 WordPress 的世界中，有一個基本準則，那就是：『不要改變 WordPress 核心』（原文：Don’t touch WordPress core.），也就是說，我們不可以通過修改 WordPress 核心文件來達成某些功能，怎麼說呢？舉例說， WordPress 在更新的時候，會直接覆蓋掉所有 WordPress 核心文件，因此之前修改的東西都會因為覆蓋而消失。
+在 WordPress 的世界中，有一個基本準則，那就是：『不要改變 WordPress 核心』（原文：Don’t touch WordPress core.），也就是說，我們不可以透過修改 WordPress 核心文件來達成某些功能，怎麼說呢？舉例說， WordPress 在更新的時候，會直接覆蓋掉所有 WordPress 核心文件，因此之前修改的東西都會因為覆蓋而消失。
 
 所以說，我們要在 WordPress 網站上面添加任何功能都應該去使用 WordPress 所提供的 API，以外掛或是主題的方式去做添加。
 

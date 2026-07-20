@@ -23,7 +23,7 @@ tags:
 
 ## 1\. 建立 Composer.json
 
-我們在終端機運行指令 `composer init` 並回答幾個問題，Composer 本身會產生一個標準文件。
+我們在終端機執行指令 `composer init` 並回答幾個問題，Composer 本身會產生一個標準文件。
 
 ```as3
 {

@@ -28,7 +28,7 @@ WordPress 提供了我們兩個清單，分別是 filter hooks 和 action hooks 
 Runs whenever a post or page is created or updated, which could be from an import, post/page edit form, xmlrpc, or post by email. Action function arguments: post ID and post object. Runs after the data is saved to the database. Note that post ID may reference a post revision and not the last saved post. Use wp_is_post_revision() to get the ID of the real post.
 ```
 
-簡單來說就是，每當創建或更新文章或頁面的時候會運行。太好了，這就是我想找的 hook 。那我們就可以在這個 hook 上面掛上我們的 callback function 。
+簡單來說就是，每當建立或更新文章或頁面的時候會執行。太好了，這就是我想找的 hook 。那我們就可以在這個 hook 上面掛上我們的 callback function 。
 
 ## 其他外掛提供的 hook
 

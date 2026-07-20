@@ -49,13 +49,13 @@ $ cat /home/eric/.ssh/id_rsa.pub # 讀取檔案內容
 
 為這把金鑰命名，並且把剛剛複製的金鑰貼上，按下 Add SSH Key 送出確認
 
-假設你原有的專案已經在本地開發好一陣子，而且都是用帳號密碼在 push ，那該如何設定呢？很簡單，我們只需要改 remote
+假設你原有的專案已經在本機開發好一陣子，而且都是用帳號密碼在 push ，那該如何設定呢？很簡單，我們只需要改 remote
 
 首先我們在我們要使用的 GitHub remote repository 上，點選 code ，改用 SSH ，就會取得一段 remote url
 
 ![](/images/blog/截圖-2021-08-15-下午5.25.00-1024x348.png)
 
-到我們本地的專案下，使用這個指令
+到我們本機的專案下，使用這個指令
 
 ```shell
 $ git remote set-url origin <剛剛複製的那段 remote url>

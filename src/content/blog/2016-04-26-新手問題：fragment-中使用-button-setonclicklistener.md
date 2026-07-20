@@ -13,7 +13,7 @@ tags:
 
 自己本身沒有系統的去學習 android，就是想到什麼做什麼的，今天在自學的過程中發現了一些問題。
 
-就是說用 fragment 按鈕點擊的時候碰到了問題。在寫完之後，AS 沒有任何報錯，但是啟動的時候就會 crash 掉。
+就是說用 fragment 按鈕點擊的時候碰到了問題。在寫完之後，AS 沒有任何出錯，但是啟動的時候就會 crash 掉。
 
 ```
 cal = (Button) findViewById(R.id.submit);
@@ -25,7 +25,7 @@ cal.setOnClickListener(new View.OnClickListener() {
 });
 ```
 
-此時我們的程式碼是正常的，但是運行後就會 crash，我們必須要在讓他 implements view.oncilcklisrener。
+此時我們的程式碼是正常的，但是執行後就會 crash，我們必須要在讓他 implements view.oncilcklisrener。
 
 ```
 import java.util.regex.Matcher;

@@ -15,7 +15,7 @@ tags:
 
 <!--more-->
 
-因為 Cloudflare 支持的 HTTPS port 僅有
+因為 Cloudflare 支援的 HTTPS port 僅有
 
 - 443
 - 2053
@@ -62,4 +62,4 @@ socket = io("https://erciwu.asia/socket.io")
 
 這時候，打開網頁，就直接爆錯：Invalid namespace
 
-原來是因為我沒有配置 path 參數，導致 NGINX 收到的連接，都是以預設值 `/socket.io` 開頭。所以我們可以直接呼叫 socket = io("https://erciwu.asia") 即可。
+原來是因為我沒有設定 path 參數，導致 NGINX 收到的連接，都是以預設值 `/socket.io` 開頭。所以我們可以直接呼叫 socket = io("https://erciwu.asia") 即可。

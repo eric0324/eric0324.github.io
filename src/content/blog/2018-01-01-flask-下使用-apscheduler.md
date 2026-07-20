@@ -52,7 +52,7 @@ app.run()
 
 ## 一些心得
 
-這個專案是跑在 ubuntu 加上 gunicorn，在使用 gunicorn 的時候，定時任務會重複啟動很多次，找了一下網路上的資源，問題在使用 gunicorn 對 flask 應用進行控制的時候如果設置了 gunicorn 的 `--worker` 參數大於 `1` 時，會出現一個定時任務執行多次的問題，此時要給 gunicorn 提供一個額外的 `--preload` 參數，這樣 flask 的 app 在 run 定時任務就只會執行一次。
+這個專案是跑在 ubuntu 加上 gunicorn，在使用 gunicorn 的時候，定時任務會重複啟動很多次，找了一下網路上的資源，問題在使用 gunicorn 對 flask 應用進行控制的時候如果設定了 gunicorn 的 `--worker` 參數大於 `1` 時，會出現一個定時任務執行多次的問題，此時要給 gunicorn 提供一個額外的 `--preload` 參數，這樣 flask 的 app 在 run 定時任務就只會執行一次。
 
 ```
 env/bin/gunicorn module_containing_app:app -b 0.0.0.0:8080 --workers 3 --preload

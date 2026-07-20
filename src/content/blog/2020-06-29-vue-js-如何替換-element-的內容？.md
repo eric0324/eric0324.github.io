@@ -13,7 +13,7 @@ tags:
 
 今天想要透過 Vue.js 將 HTML  中的一部分 HTML 內容替換掉，所以找了一下網路上的資料
 
-Vue 是 MVVM 架構，所以可以將資料保存起來供 view 使用。 要為 HTML 中的 element 替換內容，得先將該區塊使用 v-html
+Vue 是 MVVM 架構，所以可以將資料儲存起來供 view 使用。 要為 HTML 中的 element 替換內容，得先將該區塊使用 v-html
 
 ```
 <div id="app">

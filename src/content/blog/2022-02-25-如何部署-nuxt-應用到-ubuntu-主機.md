@@ -26,7 +26,7 @@ sudo apt-get update
 
 ## 安裝 Nginx
 
-我們現在必須告訴我們的伺服器說『今天有人訪問 my-domain.com，你要告訴他 Nuxt.js 應用程式在哪裡喔』，所以我們會需要去使用 Nginx 服務器來執行這個操作。
+我們現在必須告訴我們的伺服器說『今天有人存取 my-domain.com，你要告訴他 Nuxt.js 應用程式在哪裡喔』，所以我們會需要去使用 Nginx 伺服器來執行這個操作。
 
 執行安裝 Nginx 的指令：
 
@@ -59,9 +59,9 @@ server {
 }
 ```
 
-現在，默認 http 80 埠上面，到 your-domain.com 的所有傳入流量，都會重導向 localhost:3000
+現在，預設 http 80 埠上面，到 your-domain.com 的所有傳入流量，都會重導向 localhost:3000
 
-我們要將我們剛剛配置的新文件建立連結到『可用網站目錄』
+我們要將我們剛剛設定的新文件建立連結到『可用網站目錄』
 
 ```
 sudo ln -sf /etc/nginx/sites-available/your-domain.com /etc/nginx/sites-enabled/your-domain.com
@@ -142,4 +142,4 @@ pm2 start npm -- start
 
 你就可以看到 Nuxt 應用在背景跑囉！
 
-我也在這篇文章：[PM2 基礎筆記](https://ericwu.asia/2022/02/25/pm2-%e5%9f%ba%e7%a4%8e%e7%ad%86%e8%a8%98/) 中，簡單的分享了如何使用 PM2 、查看 PM2 Log、應用程式的 Log、配置應用程式設定，有興趣的話可以看一下
+我也在這篇文章：[PM2 基礎筆記](https://ericwu.asia/2022/02/25/pm2-%e5%9f%ba%e7%a4%8e%e7%ad%86%e8%a8%98/) 中，簡單的分享了如何使用 PM2 、查看 PM2 Log、應用程式的 Log、設定應用程式設定，有興趣的話可以看一下

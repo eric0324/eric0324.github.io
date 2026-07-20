@@ -61,7 +61,7 @@ tags:
 
 ### 步驟三：跨身份 SELECT 測試
 
-RLS 經典測試是鏡像查詢。以 User A 嘗試 SELECT Project B 的 row，以 User B 嘗試反方向，以訪客 token 對 3 個不同 table 嘗試跨 project SELECT。
+RLS 經典測試是映像查詢。以 User A 嘗試 SELECT Project B 的 row，以 User B 嘗試反方向，以訪客 token 對 3 個不同 table 嘗試跨 project SELECT。
 
 RLS 寫得正確的話，每一個都應該回 `[]`。空陣列才是對的：資料庫應該「假裝那筆 row 不存在」，而不是「擋下你並回 401」 (後者本身就是資訊洩漏)。
 
@@ -97,15 +97,15 @@ curl -X POST "$SUPA/storage/v1/object/sign/<bucket>/<PROJECT_B_ID>/<resource>/00
 
 我也抓了一條真實 signed URL 解開它的 JWT。`iat` 到 `exp` 距離是 86,400 秒，也就是 24 小時。今天中午外洩的 signed URL，明天中午還能用。
 
-任何登入用戶都能簽出任何 path、而且 signed URL 有 24 小時有效。這個組合是這份稽核裡影響範圍最大的發現。
+任何登入的使用者都能簽出任何 path、而且 signed URL 有 24 小時有效。這個組合是這份稽核裡影響範圍最大的發現。
 
 ### 步驟五：Edge Function 探測
 
 這個 project 有 13 個 Edge Function。我以 User A 的 token 帶 Project B 的參數，探了其中 5 個。
 
-`generate-progress-report` 回 `403 Forbidden: PM access required for this project`。Function 自己做了權限檢查，service role 沒繞過 RLS，所以通過。
+`generate-progress-report` 回 `403 Forbidden: PM access required for this project`。Function 自己做了權限檢查，service role 沒繞過 RLS，所以透過。
 
-`check-email-exists` 不論 email 是否存在都回相同的中性訊息。標準的反列舉設計，所以通過。
+`check-email-exists` 不論 email 是否存在都回相同的中性訊息。標準的反列舉設計，所以透過。
 
 `google-maps-key` 回 `{"apiKey": "AIza..."}`。原始 key、無權限檢查。**初判 HIGH。**
 
@@ -117,7 +117,7 @@ curl -X POST "$SUPA/storage/v1/object/sign/<bucket>/<PROJECT_B_ID>/<resource>/00
 
 多數稽核到「找到問題」就停，沒再多走一步：驗證。
 
-看到 `google-maps-key` 直接把 raw API key 吐出來的瞬間，第一個直覺是對的：這很糟。任何登入用戶，包括剛註冊低信任度的帳號，都能拿到 key。如果 key 用來打計費的 Google Maps API，這是直接的金錢風險。
+看到 `google-maps-key` 直接把 raw API key 吐出來的瞬間，第一個直覺是對的：這很糟。任何登入的使用者，包括剛註冊低信任度的帳號，都能拿到 key。如果 key 用來打計費的 Google Maps API，這是直接的金錢風險。
 
 但「key 暴露了」跟「key 可被利用」要分開評估。在標嚴重度之前，我再多送一次請求：
 
@@ -192,7 +192,7 @@ curl "https://maps.googleapis.com/maps/api/geocode/json?address=Tokyo&key=<leake
 
 1:51 的工時裡，技術工作佔 60% 努力，判斷工作佔 40%。
 
-技術工作可以規模化。Path-guess 攻擊、跨身份 SELECT 鏡像、Edge Function token replay，一種攻擊模式認識一次，下次再看就認得。工具可以抓下這些模式，清單可以寫死這些步驟。
+技術工作可以規模化。Path-guess 攻擊、跨身份 SELECT 映像、Edge Function token replay，一種攻擊模式認識一次，下次再看就認得。工具可以抓下這些模式，清單可以寫死這些步驟。
 
 判斷工作不一樣。「對 HIGH 發現多花 5 分鐘驗證」的決定。「不為了報告好看膨脹 Low」的決定。「稽核是 staging-only 所以結論不講正式環境」的決定。「建議寫成可執行步驟，不是大方向」的決定。沒有一個是掃描工具的輸出，沒有一個是清單的項目。這些是讀過夠多稽核報告 (好的跟爛的) 才知道你自己這份正在變成哪種。
 

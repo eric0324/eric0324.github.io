@@ -21,7 +21,7 @@ mysqld_safe Directory '/var/run/mysqld' for UNIX socket file don't exists.
 
 看了下網路上的資訊，基本上應該是會有這個檔案的，但是不知道為什麼遺失了。 有一種可能是，手動去更改了 my.cfg 的路徑，但是我也沒有去碰到
 
-這邊就先暫時不討論為什麼不見了，先把 MySQL 啟起來比較重要。因此我嘗試手動去創建這個目錄，並重新啟動服務，方法如下：
+這邊就先暫時不討論為什麼不見了，先把 MySQL 啟起來比較重要。因此我嘗試手動去建立這個目錄，並重新啟動服務，方法如下：
 
 ```shell
 mkdir -p /var/run/mysqld

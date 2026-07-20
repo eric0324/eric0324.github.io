@@ -26,7 +26,7 @@ tags:
 - 把這兩個值 hard-code（或環境變數）進 app
 - 使用者點授權，flow 跑完，token 存起來
 
-這個模型對 **model** 行不通。我們不可能叫 Claude 先去每個 MCP server 手動註冊，然後把 credentials 寫進 config。Model 面對的是「剛看到 URL 就要能用」的場景。
+這個模型對 **model** 行不通。我們不可能叫 Claude 先去每個 MCP server 手動註冊，然後把 credentials 寫進 config。Model 面對的是「剛看到 URL 就要能用」的情境。
 
 MCP OAuth 的解法是把**三個 RFC 堆起來**：
 
@@ -40,7 +40,7 @@ MCP OAuth 的解法是把**三個 RFC 堆起來**：
 
 ---
 
-## Minglion 的場景
+## Minglion 的情境
 
 Minglion（[minglion.com](https://minglion.com)）是我做的一個公開 API，把東西方占卜傳統（Tarot、I Ching、BaZi、紫微、西洋占星、姓名學）轉成 LLM-ready JSON，讓 Claude Desktop 這類 MCP client 可以直接在對話裡呼叫。
 
@@ -174,7 +174,7 @@ export async function POST(req: NextRequest) {
 }
 ```
 
-**這裡值得多講**：傳統 OAuth 我們會存 `client_secret`，但 MCP 場景是 public client（跑在使用者機器上），不能放 secret。所以改用 PKCE 防範 auth code 被攔截後冒用。
+**這裡值得多講**：傳統 OAuth 我們會存 `client_secret`，但 MCP 情境是 public client（跑在使用者機器上），不能放 secret。所以改用 PKCE 防範 auth code 被攔截後冒用。
 
 Minglion 的做法：`client_id` 唯一、不過期、不關聯到使用者（此時還不知道使用者是誰）。綁 user 是 Step 4 的事。
 
@@ -424,7 +424,7 @@ export async function POST(req: NextRequest) {
 
 ### 1. Redirect URI 白名單 vs 動態註冊的衝突
 
-Claude Desktop 本地會生一個 `http://127.0.0.1:{random_port}/callback` 當 redirect URI，每次可能不同。
+Claude Desktop 本機會生一個 `http://127.0.0.1:{random_port}/callback` 當 redirect URI，每次可能不同。
 
 解法：允許 `localhost` / `127.0.0.1` + 任意 port。Production 客戶真要用固定 URI 才加白名單。
 
@@ -446,9 +446,9 @@ Claude Desktop 會 cache token 到下次需要時。如果 server 側旋轉 JWT 
 
 規則：scope 不夠細會重構，太細會沒人用。**至少做 read / write 分開**。
 
-### 5. 本地開發 HTTPS 問題
+### 5. 本機開發 HTTPS 問題
 
-Claude Desktop 不接受 `http://` redirect（除了 localhost）。本地 dev 時我用 `mkcert` 產自簽憑證 + `https://localhost:3000`，省事。
+Claude Desktop 不接受 `http://` redirect（除了 localhost）。本機 dev 時我用 `mkcert` 產自簽憑證 + `https://localhost:3000`，省事。
 
 ---
 

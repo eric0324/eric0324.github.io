@@ -1,6 +1,6 @@
 ---
 title: "【第 09 天】WordPress 的 Shortcode"
-description: "為了安全，在 WordPress 的世界中，是禁止在內容中運行 PHP 程式碼的，不過有時候我們還是希望說可以動態新增一些內容，所以在 WordPress 2.5 版中引入了 shortcode。"
+description: "為了安全，在 WordPress 的世界中，是禁止在內容中執行 PHP 程式碼的，不過有時候我們還是希望說可以動態新增一些內容，所以在 WordPress 2.5 版中引入了 shortcode。"
 pubDate: 2020-09-18
 heroImage: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop"
 category: "WordPress"
@@ -11,7 +11,7 @@ tags:
 ---
 
 
-為了安全，在 WordPress 的世界中，是禁止在內容中運行 PHP 程式碼的，不過有時候我們還是希望說可以動態新增一些內容，所以在 WordPress 2.5 版中引入了 shortcode。
+為了安全，在 WordPress 的世界中，是禁止在內容中執行 PHP 程式碼的，不過有時候我們還是希望說可以動態新增一些內容，所以在 WordPress 2.5 版中引入了 shortcode。
 
 shortcode 是用讓我們在不插入 PHP 程式碼的情況下，動態新增內容的一段 code，對文章動態的新增相簿、播放影片、加入表單，或者實現更多自定義的功能。
 
@@ -57,7 +57,7 @@ eric 是我們註冊的 shortcode，我們現在可以使用這個 shortcode
 
 ![https://ithelp.ithome.com.tw/upload/images/20200909/20121194eZDEv55m2X.png](/images/blog/20121194eZDEv55m2X.png)
 
-會調用 eric\_shortcode 函式回傳的東西來顯示內容。 ![https://ithelp.ithome.com.tw/upload/images/20200909/20121194W8mMuxjF7J.png](/images/blog/20121194W8mMuxjF7J.png)
+會呼叫 eric\_shortcode 函式回傳的東西來顯示內容。 ![https://ithelp.ithome.com.tw/upload/images/20200909/20121194W8mMuxjF7J.png](/images/blog/20121194W8mMuxjF7J.png)
 
 ### 在外掛中註冊 shortcode
 

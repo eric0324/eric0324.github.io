@@ -43,7 +43,7 @@ Prompt 寫得好的時候，效果很驚人。但我跟 Claude / ChatGPT 對話�
 
 `/scan-upwork` 是兩階段的接案信箱整理流程：第一階段透過 Gmail 篩選拉新通知、依客觀條件分三類（值得看、邊緣、跳過），只給我 URL 不評分。第二階段我貼回完整內文，它才評分、做筆記、列下一步。它取代的是「打開 50 封信、逐一讀摘要、決定要不要點進去」的疲憊。
 
-`/ai-newsletters` 與 `/ai-products` 從 RSS、Product Hunt、GitHub 熱門榜多來源擷取 → 去重 → 結構化摘要 → 進到我的每週彙整。取代的是「逐一刷新聞、自己歸類」的時間黑洞。
+`/ai-newsletters` 與 `/ai-products` 從 RSS、Product Hunt、GitHub 熱門榜多來源擷取 → 去重 → 結構化摘要 → 進到我的每週彙整。取代的是「逐一重新整理聞、自己歸類」的時間黑洞。
 
 每一個 skill 的本質非常簡單：
 

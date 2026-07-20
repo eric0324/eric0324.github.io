@@ -16,7 +16,7 @@ Django 嘗試使用 Nginx + uwsgi 去部署後，出現 admin 的 CSS, Javascrip
 
 ## 分析
 
-在我的 Django 專案中，setting.py中配置是這樣
+在我的 Django 專案中，setting.py中設定是這樣
 
 ```
 STATIC_URL ='/static/'
@@ -27,9 +27,9 @@ STATICFILES_DIRS =（
 
 ## 解決方案決之路
 
-在 `setting.py` 中新增配置 `STATIC_ROOT` ，然後執行 `python manage.py collectstatic`
+在 `setting.py` 中新增設定 `STATIC_ROOT` ，然後執行 `python manage.py collectstatic`
 
-此時關於 `static` 的配置如下
+此時關於 `static` 的設定如下
 
 ```
 STATIC_ROOT ='/opt/nginx/static/'
@@ -39,9 +39,9 @@ STATICFILES_DIRS =（
 ）
 ```
 
-可以看出 `python manage.py collectstatic` 會收集 Django 中所有的靜態資源，並且放到 STATIC\_ROOT 管理訪問
+可以看出 `python manage.py collectstatic` 會收集 Django 中所有的靜態資源，並且放到 STATIC\_ROOT 管理存取
 
-此時，修改 Nginx 中關於 Django 項目的 static 配置為：
+此時，修改 Nginx 中關於 Django 項目的 static 設定為：
 
 ```
 location /static {

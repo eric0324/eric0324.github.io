@@ -16,7 +16,7 @@ tags:
 
 <!--more-->
 
-我們需要在一個 controller 上面，寫一個 function 去處理檔案，並且利用 [fputcsv](https://www.php.net/fputcsv) ，去將行格式化為 csv 並且寫入文件指針中
+我們需要在一個 controller 上面，寫一個 function 去處理檔案，並且利用 [fputcsv](https://www.php.net/fputcsv) ，去將行格式化為 csv 並且寫入文件指標中
 
 ```php
 $members = Member::all();

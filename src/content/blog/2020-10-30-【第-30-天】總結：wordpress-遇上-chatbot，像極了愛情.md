@@ -41,7 +41,7 @@ tags:
 如何去改變 WordPress 的後台選單？
 
 1. [管理選單](https://ithelp.ithome.com.tw/articles/10234873)
-2. [如何修改 WordPress 的後台設置選項](https://ithelp.ithome.com.tw/articles/10235331)
+2. [如何修改 WordPress 的後台設定選項](https://ithelp.ithome.com.tw/articles/10235331)
 
 操作 WordPress 的一些資料方法
 
@@ -50,9 +50,9 @@ tags:
 3. [自定義 WordPress 分類方法](https://ithelp.ithome.com.tw/articles/10236220)
 4. [WordPress 操作資料庫](https://ithelp.ithome.com.tw/articles/10239113)
 
-處理用戶的權限：
+處理使用者的權限：
 
-1. [WordPress 用戶角色](https://ithelp.ithome.com.tw/articles/10236469)
+1. [WordPress 使用者角色](https://ithelp.ithome.com.tw/articles/10236469)
 
 還會透過內建函式打 API
 

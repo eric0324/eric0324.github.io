@@ -18,7 +18,7 @@ tags:
 - 首先預備工作，要先下載三個檔案：
     - 下載 [TFT 螢幕驅動程式](http://www.waveshare.net/w/upload/7/73/LCD-show.tar.gz)
     - 下載 [fbcp 套件包](https://github.com/tasanakorn/rpi-fbcp/archive/master.zip)
-    - 為了讓驅動程式可以在 retropie 上運行 下載[驅動程式的解決方法](https://drive.google.com/open?id=0B2MD7C4KUaERYXY5STdEWDdyQTg)
+    - 為了讓驅動程式可以在 retropie 上執行 下載[驅動程式的解決方法](https://drive.google.com/open?id=0B2MD7C4KUaERYXY5STdEWDdyQTg)
 - 將上面三個檔案都丟到 `/home/pi` 路徑下。
 - 要進行 SPI 設定
     - 在 terminal 上輸入 `sudo raspi-config`
@@ -26,7 +26,7 @@ tags:
 - 在 terminal 上執行 `tar xvf LCD-show.tar` ，來解壓縮檔案
 - 編譯 fbcp
     - 執行 `cd fbcp` 進入 `fbcp` 資料夾
-    - 執行 `sudo mkdir build` 創建資料夾
+    - 執行 `sudo mkdir build` 建立資料夾
     - 執行 `cd ./build` 進入 `build` 資料夾
     - 執行 `sudo cmake ..`
     - 執行 `sudo make`

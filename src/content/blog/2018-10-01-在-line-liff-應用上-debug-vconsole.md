@@ -14,13 +14,13 @@ tags:
 
 # LIFF
 
-LINE Front-end Framework（LIFF）是在 LINE 中運行的Web應用程序的平台。
+LINE Front-end Framework（LIFF）是在 LINE 中執行的Web應用程序的平台。
 
-啟動 LIFF時，LIFF 應用程式可以從 LINE app 中獲取數據，例如: LINE 用戶 ID。 LIFF 應用程式也可以來為用戶發送消息的功能。
+啟動 LIFF時，LIFF 應用程式可以從 LINE app 中獲取資料，例如: LINE 使用者 ID。 LIFF 應用程式也可以來為使用者發送消息的功能。
 
 # 我自己的 LIFF 應用
 
-像是在我的 MiKA 這隻 chatbot 中，活動和名片的創建，或者是 MiKA STORE就是用 LIFF 設計而成
+像是在我的 MiKA 這隻 chatbot 中，活動和名片的建立，或者是 MiKA STORE就是用 LIFF 設計而成
 
 ![Imgur](https://i.imgur.com/Jco6SXf.png)
 

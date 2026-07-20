@@ -15,7 +15,7 @@ HTTP 是一種用於分佈式、協作式和超媒體訊息系統的應用層協
 
 寫過 PHP 的朋友，應該知道有很多方法可以發送 HTTP 請求。而 WordPress 也提供了許多好用的 HTTP API 讓我們可以對第三方發送 HTTP 請求。
 
-## 從 API 獲取數據
+## 從 API 獲取資料
 
 因為 GitHub 提供了一個很完整的 API ，所以我們就先從打 GitHub 的 API 開始做學習。我們先挑一隻不需要權限就能直接使用的 API 來打打看。
 
@@ -26,7 +26,7 @@ HTTP 是一種用於分佈式、協作式和超媒體訊息系統的應用層協
 wp\_remote\_get()的參數如下：
 
 1. $url – URL ，必須是使用標準的 HTTP URL 格式
-2. $args – 選填，下面有 `$args` 參數的一些默認值，我們可以通過 `$args` 參數設置這些值。
+2. $args – 選填，下面有 `$args` 參數的一些預設值，我們可以透過 `$args` 參數設定這些值。
 3. method：HTTP 發送方法
 4. timeout：等待時間
 5. redirection：跳轉之前的等待時間
@@ -36,7 +36,7 @@ wp\_remote\_get()的參數如下：
 9. body：放 body 資訊，是的陣列
 10. cookies：放 cookies 資訊，是的陣列
 
-下面，讓我們打 GitHub 賬戶的 URL，看看可以得到什麼樣的信息。
+下面，讓我們打 GitHub 賬戶的 URL，看看可以得到什麼樣的資訊。
 
 ```php
 $response = wp_remote_get( 'https://api.github.com/users/eric0324' );
@@ -44,9 +44,9 @@ $response = wp_remote_get( 'https://api.github.com/users/eric0324' );
 
 `$response` 將包含我們請求的資訊後回傳的，所有 headers 資訊、内容和 metadata。
 
-#### 獲取 Body 信息
+#### 獲取 Body 資訊
 
-通常我們只需要使用回傳的 body，所以 WordPress 也提供我們一個很好用的函式 [wp\_remote\_retrieve\_body()](https://developer.wordpress.org/reference/functions/wp_remote_retrieve_body/)，我們可以使用 wp\_remote\_retrieve\_body() 來獲取這個信息。這個函數只需要一個參數，就是把剛剛的 `response` 丟進去就可以囉！
+通常我們只需要使用回傳的 body，所以 WordPress 也提供我們一個很好用的函式 [wp\_remote\_retrieve\_body()](https://developer.wordpress.org/reference/functions/wp_remote_retrieve_body/)，我們可以使用 wp\_remote\_retrieve\_body() 來獲取這個資訊。這個函式只需要一個參數，就是把剛剛的 `response` 丟進去就可以囉！
 
 ```php
 $response = wp_remote_get( 'https://api.github.com/users/eric0324' );
@@ -69,11 +69,11 @@ string(1246) "{"login":"eric0324","id":3984670,"node_id":"MDQ6VXNlcjM5ODQ2NzA=",
 int(200)
 ```
 
-#### 獲取特定的 Header 信息
+#### 獲取特定的 Header 資訊
 
 有時候，我們需要拿到一個特定的 header ，我們可以使用 [wp\_remote\_retrieve\_header()](https://developer.wordpress.org/reference/functions/wp_remote_retrieve_header/) 函式來獲取，這個函式和上面幾個比較不一樣的是，他會需要兩個參數。
 
-$response：來自請求的回應信息 $header：想要取得 header 哪個 key 的 value
+$response：來自請求的回應資訊 $header：想要取得 header 哪個 key 的 value
 
 舉個例子，例如我想拿到 header 中的 `最後修改時間`：
 
@@ -90,7 +90,7 @@ string(29) "Tue, 01 Sep 2020 07:44:05 GMT"
 
 #### 使用 GET 進行基本身份驗證
 
-有些 API 為了安全，會提供身份驗證的機制，這種情況非常的常見，所以我們也來看一下，怎麼把我們的授權資訊傳遞給 wp\_remote\_get() 函數，還記得剛剛說的第二個參數嗎？就是放進去即可，其他 HTTP 方法是也一樣的。
+有些 API 為了安全，會提供身份驗證的機制，這種情況非常的常見，所以我們也來看一下，怎麼把我們的授權資訊傳遞給 wp\_remote\_get() 函式，還記得剛剛說的第二個參數嗎？就是放進去即可，其他 HTTP 方法是也一樣的。
 
 ```php
 $token = 'i_am_token'
@@ -108,7 +108,7 @@ wp_remote_get( $url, $args );
 
 該函式的參數和 wp\_remote\_get() 完全一樣。比較不一樣的是，我們可以把需要發送的所有資料放到第二個參數裡面。接著我們就來看看怎麼 POST 資料到第三方 API～
 
-通常第三方 API POST 資料都需要憑證，所以我們只能先想像一下有隻 API 了。假設我們想像的這隻 API 讓我們可以提交一個表單，這表單包含 name, email, subject, comment 這幾個欄位。我們首先需要設置 POST 請求的 body ，建立一個名為 `body` 的陣列：
+通常第三方 API POST 資料都需要憑證，所以我們只能先想像一下有隻 API 了。假設我們想像的這隻 API 讓我們可以提交一個表單，這表單包含 name, email, subject, comment 這幾個欄位。我們首先需要設定 POST 請求的 body ，建立一個名為 `body` 的陣列：
 
 ```php
 $body = array(
@@ -119,7 +119,7 @@ $body = array(
 );
 ```
 
-然後，把我們設置的 $body 陣列和其他可選的參數設置為 wp\_remote\_post() 的第二個參數。
+然後，把我們設定的 $body 陣列和其他可選的參數設定為 wp\_remote\_post() 的第二個參數。
 
 ```php
 $args = array(
@@ -154,15 +154,15 @@ $response = wp_remote_request( 'https://ericwu.asia/hello/delete', $args);
 
 ## 快取
 
-我們經常會把比較耗時、常用的資料保存起來，以便在以後的請求中快速取得。這樣可以避免服務器去浪費大量不必要的時間重新生成重複的資料。對於外部 API 的回應，我們也都可以做快取！因此有時候外部 API 太慢，會拖垮我們網站的速度，讓使用者體驗變差，所以我們也可以來做個快取。
+我們經常會把比較耗時、常用的資料儲存起來，以便在以後的請求中快速取得。這樣可以避免伺服器去浪費大量不必要的時間重新生成重複的資料。對於外部 API 的回應，我們也都可以做快取！因此有時候外部 API 太慢，會拖垮我們網站的速度，讓使用者體驗變差，所以我們也可以來做個快取。
 
 ### WordPress 的快取 API
 
 WordPress 快取 API 為我們提供了一種方便的方式來存儲和使用快取。
 
-#### 設置快取
+#### 設定快取
 
-我們使用 [set\_transient()](https://developer.wordpress.org/reference/functions/set_transient/) 函式來快取一個物件，該函數接受以下三個參數：
+我們使用 [set\_transient()](https://developer.wordpress.org/reference/functions/set_transient/) 函式來快取一個物件，該函式接受以下三個參數：
 
 1. $transient – 快取的名稱
 2. $value – 快取的值
@@ -178,7 +178,7 @@ set_transient( 'eric_github_userinfo', $response, 60*60 );
 
 #### 取得快取
 
-在取得快取之前，我們會需要先檢查快取是否已經過期？如果過期，我們需要從 API 拿到新的資訊，然後重新設置快取。所以通常都是 [set\_transient()](https://developer.wordpress.org/reference/functions/set_transient/) 和 [get\_transient()](https://developer.wordpress.org/reference/functions/get_transient/) 一起使用。繼續延續剛剛的例子：
+在取得快取之前，我們會需要先檢查快取是否已經過期？如果過期，我們需要從 API 拿到新的資訊，然後重新設定快取。所以通常都是 [set\_transient()](https://developer.wordpress.org/reference/functions/set_transient/) 和 [get\_transient()](https://developer.wordpress.org/reference/functions/get_transient/) 一起使用。繼續延續剛剛的例子：
 
 ```php
 $github_userinfo = get_transient( 'eric_github_userinfo' );

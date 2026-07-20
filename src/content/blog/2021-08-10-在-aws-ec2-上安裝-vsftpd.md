@@ -37,7 +37,7 @@ $ sudo vim /etc/vsftpd.conf
 listen=YES
 listen_ipv6=NO
  
-# 允許本地用戶登錄
+# 允許本機使用者登入
 local_enable=YES
  
 # 允許上傳

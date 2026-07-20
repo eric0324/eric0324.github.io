@@ -1,6 +1,6 @@
 ---
 title: "如何在 LaraDock 上使用 1+n 個 PHP 版本和專案"
-description: "最近很多專案都使用了 PHP 8 以上的版本，但還是有些例外，需要處理些版本比較舊的 PHP 專案，因此需要讓我的本地開發環境需要有 PHP 7.1.x、7.2.x 和 7.4.x 這些版本"
+description: "最近很多專案都使用了 PHP 8 以上的版本，但還是有些例外，需要處理些版本比較舊的 PHP 專案，因此需要讓我的本機開發環境需要有 PHP 7.1.x、7.2.x 和 7.4.x 這些版本"
 pubDate: 2022-01-30
 heroImage: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop"
 category: "DevOps"
@@ -11,9 +11,9 @@ tags:
 ---
 
 
-最近很多專案都使用了 PHP 8 以上的版本，但還是有些例外，需要處理些版本比較舊的 PHP 專案，因此需要讓我的本地開發環境需要有 PHP 7.1.x、7.2.x 和 7.4.x 這些版本
+最近很多專案都使用了 PHP 8 以上的版本，但還是有些例外，需要處理些版本比較舊的 PHP 專案，因此需要讓我的本機開發環境需要有 PHP 7.1.x、7.2.x 和 7.4.x 這些版本
 
-我的本地 PHP 開發環境是使用 Laradock。 不過有一個麻煩的地方是，它不支持多個 PHP 版本。
+我的本機 PHP 開發環境是使用 Laradock。 不過有一個麻煩的地方是，它不支援多個 PHP 版本。
 
 <!--more-->
 
@@ -23,9 +23,9 @@ tags:
 
 預設下，我們會有一個 php-fpm 服務，版本是由 `.env` 文件中的 `PHP_VERSION` 去控制。
 
-這是你的「主」 php-fpm 服務，應該運行最新的 PHP 版本。 在撰寫本文時，最新版本是 8.2，因此 PHP\_VERSION=8.2
+這是你的「主」 php-fpm 服務，應該執行最新的 PHP 版本。 在撰寫本文時，最新版本是 8.2，因此 PHP\_VERSION=8.2
 
-接著我們要去新增我們要的 PHP 版本，所以要創建我們的「子」php-fpm 容器。 如前所述，我需要 PHP 7.1.x、7.2.x 和 7.4.x。
+接著我們要去新增我們要的 PHP 版本，所以要建立我們的「子」php-fpm 容器。 如前所述，我需要 PHP 7.1.x、7.2.x 和 7.4.x。
 
 我們可以在 `docker-compose.yml` 中，複製 php-fpm 環境變數，並貼在他下面後，進行以下調整：
 
@@ -68,7 +68,7 @@ fastcgi_pass php-fpm-7.2:9000;
 fastcgi_pass php-fpm-7.1:9000;
 ```
 
-為了進行快速測試，讓我們在 `/etc/hosts` 中創建 3 個 localhost
+為了進行快速測試，讓我們在 `/etc/hosts` 中建立 3 個 localhost
 
 ```powershell
 127.0.0.1 php74.local
@@ -102,7 +102,7 @@ root /var/www/php71.local/public;
 fastcgi_pass php-fpm-7.1:9000;
 ```
 
-接著我們在所有主機文件的根目錄中創建 `index.php`，撰寫一行程式 `<?php phpinfo();` 來做個簡單的測試。
+接著我們在所有主機文件的根目錄中建立 `index.php`，撰寫一行程式 `<?php phpinfo();` 來做個簡單的測試。
 
 ### 重新啟動 NGINX 容器
 

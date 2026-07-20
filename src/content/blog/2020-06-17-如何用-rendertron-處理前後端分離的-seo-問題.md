@@ -16,17 +16,17 @@ tags:
 
 傳統的架構就是讀取不同頁面就回傳一份不同的 HTML 檔案，意味著使用者的每個動作都要將整個畫面重繪，因為要一直重新 loading 整個頁面，體驗相對來說就變差了。
 
-至於前後端分離也就是說讓前端全權負責把資料渲染在頁面上。舉個例子，今天有個用戶來開啟網頁，這樣讀取一個 web app 的過程就會經過以下步驟：
+至於前後端分離也就是說讓前端全權負責把資料渲染在頁面上。舉個例子，今天有個使用者來開啟網頁，這樣讀取一個 web app 的過程就會經過以下步驟：
 
 <!--more-->
 
 1. 拿到 HTML 檔案
 2. 載好 JavaScript
-3. 運行 JavaScript
+3. 執行 JavaScript
 4. 呼叫後端 API
 5. 根據後端 API 的回應結果，把資料渲染出來
 
-這樣有什麼好處呢？在網頁頁面之間的切換就變快了，因為瀏覽器不需要重新渲染整個頁面，只需要一部分更新即可，這樣的話可以大大提升使用者的體驗，而且在一定程度上也減少了不少後端服務器的壓力，再來就是後端工程師只需要提供 API，職責上也切分的比較乾淨
+這樣有什麼好處呢？在網頁頁面之間的切換就變快了，因為瀏覽器不需要重新渲染整個頁面，只需要一部分更新即可，這樣的話可以大大提升使用者的體驗，而且在一定程度上也減少了不少後端伺服器的壓力，再來就是後端工程師只需要提供 API，職責上也切分的比較乾淨
 
 看似一切美好，但是世界上總是沒有完美的事情！使用這種架構，伴隨的問題就是使用者第一次打開網頁，需要先下載 SPA 框架及 JavaScript，速度會很慢，再來因為 HTML 都是由 JavaScript 生成，所以 SEO 就變差了（因為 bot 可能不會去等待你 JavaScript 生成完），或者說是分享貼文到 facebook, Twitter 時，也會遇到無法被 bot 正確取得內容的問題，SMO 也會不好
 
@@ -36,7 +36,7 @@ tags:
 
 所以我找到了由 Google Chrome 團隊開發 Rendertron 專案，可以用他來解決 bot 爬蟲讀取前端網頁需要額外 render 或者需要透過 JavaScript 執行後才會產出的內容
 
-簡單來說 Rendertron 是以獨立的 HTTP Server 方式去運作，並且是以 Headless Chrome 的方式，透過 auto-detecting 加載函式，從頁面的 onload 相關的事件來監控內容何時會載入完成，來 render 請求頁的內容
+簡單來說 Rendertron 是以獨立的 HTTP Server 方式去運作，並且是以 Headless Chrome 的方式，透過 auto-detecting 載入函式，從頁面的 onload 相關的事件來監控內容何時會載入完成，來 render 請求頁的內容
 
 那就開始進入正題吧！
 
@@ -76,7 +76,7 @@ npm install typescript@3.0.3
 }
 ```
 
-每次修改配置後，都需要再次編譯。
+每次修改設定後，都需要再次編譯。
 
 編譯程式碼
 
@@ -84,7 +84,7 @@ npm install typescript@3.0.3
 npm run build
 ```
 
-編譯成功後，可以測試運行一下：
+編譯成功後，可以測試執行一下：
 
 ```shell
 npm run start
@@ -120,15 +120,15 @@ npm install pm2 -g
 pm2 start build/rendertron.js
 ```
 
-這個時候就部署的差不多了，如果需要測試一下是否部署成功，可以訪問
+這個時候就部署的差不多了，如果需要測試一下是否部署成功，可以存取
 
 localhost:3000/render/\[網址，例如 https://ericwu.asia/\]
 
-再來，我們要修改 nginx 配置，讓 nginx 根據爬蟲的 user agent 來進行重定向，我們先假設
+再來，我們要修改 nginx 設定，讓 nginx 根據爬蟲的 user agent 來進行重定向，我們先假設
 
 rendertron 服務的地址為：http://ericwu.asia:3000/
 
-門戶網站訪問的地址為：https://ericwu.asia/
+門戶網站存取的地址為：https://ericwu.asia/
 
 那設定很簡單，
 
@@ -169,7 +169,7 @@ location @prerender {
 curl -I -A "googlebot" https://ericwu.asia
 ```
 
-可看到輸出的信息中有：
+可看到輸出的資訊中有：
 
 ```
 Location: http://ericwu.asia:3000/render/https://ericwu.asia

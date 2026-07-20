@@ -1,5 +1,5 @@
 ---
-title: "MySQL 修改 root 用戶密碼"
+title: "MySQL 修改 root 使用者密碼"
 description: "- 關閉 MySQL 服務。"
 pubDate: 2017-11-09
 heroImage: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop"
@@ -25,7 +25,7 @@ sudo /usr/local/mysql/bin/mysqld_safe --skip-grant-tables
 
 - 修改 root 密碼
 
-逐一輸入以下命令，修改 root 密碼並退出。
+逐一輸入以下指令，修改 root 密碼並退出。
 
 ```
 mysql -u rootUPDATE mysql.user SET
@@ -37,18 +37,18 @@ mysql -u rootUPDATE mysql.user SET
 authentication_string=PASSWORD('my-new-password') WHERE User='root';FLUSH PRIVILEGES;
 ```
 
-運行完以上命令後，root 的密碼就修改成你設置的密碼了。
+執行完以上指令後，root 的密碼就修改成你設定的密碼了。
 
 - 測試  
-    運行以下命令測試密碼是否修改成功。
+    執行以下指令測試密碼是否修改成功。
 
 ```
 mysql -u root -p
 ```
 
-然後輸入你新設置的密碼。
+然後輸入你新設定的密碼。
 
-如果輸入無誤，應該會出現 MySQL 命令行窗口，如下：
+如果輸入無誤，應該會出現 MySQL 命令列視窗，如下：
 
 ```
 mysql>

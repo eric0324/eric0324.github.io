@@ -1,6 +1,6 @@
 ---
 title: "初次串接 Open AI 提供的 Assistant API"
-description: "Assistants API 允許我們在自己的應用程式裡面去建立一個 AI 助理。一個助理可以擁有自己的提示 ，而且還可以利用 model 、tool 和 匯入自己的資料來去回應用戶查詢。"
+description: "Assistants API 允許我們在自己的應用程式裡面去建立一個 AI 助理。一個助理可以擁有自己的提示 ，而且還可以利用 model 、tool 和 匯入自己的資料來去回應使用者查詢。"
 pubDate: 2023-11-21
 heroImage: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop"
 category: "AI"
@@ -12,7 +12,7 @@ tags:
 ---
 
 
-Assistants API 允許我們在自己的應用程式裡面去建立一個 AI 助理。一個助理可以擁有自己的提示 ，而且還可以利用 model 、tool 和 匯入自己的資料來去回應用戶查詢。
+Assistants API 允許我們在自己的應用程式裡面去建立一個 AI 助理。一個助理可以擁有自己的提示 ，而且還可以利用 model 、tool 和 匯入自己的資料來去回應使用者查詢。
 
 我會在這篇文章中，逐步整合每隻會用到的 API ，然後來探索看看 Assistants API 的功能。
 
@@ -49,7 +49,7 @@ curl "https://api.openai.com/v1/assistants" \
 
 ## **Step 2: 建立 Thread**
 
-這個步驟，我們要建立一個 thread 。什麼是 thread 呢？我們可以把 thread 理解成，一個 thread 代表一次「對話」。什麼意思？也就是在每個使用者發起對話時，就會為這個使用者創建一個 thread。之後的每則 message 都會加入 thread 之中，如此一來 AI 便可以透過上下文來去理解使用者想問什麼。
+這個步驟，我們要建立一個 thread 。什麼是 thread 呢？我們可以把 thread 理解成，一個 thread 代表一次「對話」。什麼意思？也就是在每個使用者發起對話時，就會為這個使用者建立一個 thread。之後的每則 message 都會加入 thread 之中，如此一來 AI 便可以透過上下文來去理解使用者想問什麼。
 
 ```powershell
 curl <https://api.openai.com/v1/threads> \
@@ -127,7 +127,7 @@ curl https://api.openai.com/v1/threads/{thread_id}/runs \
 
 ### **確認 Run 的狀態**
 
-預設情況下，一個 run 進入排隊狀態後，我們可以定期去查詢他的運行狀態，以查看其進度。這代表著，在 run 被建立後，它會被丟入等待的隊伍中，然後當系統準備好處理我們的請求時，它將開始執行。而我們要透過這個 API 來檢查 run 的當前狀態，確認它是否還在排隊？或是正在處理？又或者已經完成？
+預設情況下，一個 run 進入排隊狀態後，我們可以定期去查詢他的執行狀態，以查看其進度。這代表著，在 run 被建立後，它會被丟入等待的隊伍中，然後當系統準備好處理我們的請求時，它將開始執行。而我們要透過這個 API 來檢查 run 的當前狀態，確認它是否還在排隊？或是正在處理？又或者已經完成？
 
 ```powershell
 curl https://api.openai.com/v1/threads/{thread_id}/runs/run_abc123 \
